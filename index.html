@@ -186,6 +186,14 @@ img,svg{max-width:100%}
  #vSobre .sb{max-width:760px;margin:0 auto}
 }
 @media (min-width:1600px){.w{max-width:1080px}}
+
+/* scrollbar personalizada */
+html{scrollbar-width:thin;scrollbar-color:var(--acc) var(--bg)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--acc),#2563eb);border-radius:99px;border:2px solid var(--bg)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#93c5fd,var(--acc))}
+::-webkit-scrollbar-corner{background:var(--bg)}
 </style>
 </head>
 <body>
