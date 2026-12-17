@@ -187,13 +187,16 @@ img,svg{max-width:100%}
 }
 @media (min-width:1600px){.w{max-width:1080px}}
 
-/* scrollbar personalizada */
-html{scrollbar-width:thin;scrollbar-color:var(--acc) var(--bg)}
-::-webkit-scrollbar{width:10px;height:10px}
-::-webkit-scrollbar-track{background:var(--bg)}
-::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--acc),#2563eb);border-radius:99px;border:2px solid var(--bg)}
-::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#93c5fd,var(--acc))}
-::-webkit-scrollbar-corner{background:var(--bg)}
+/* scrollbar discreta: quase invisível, aparece ao passar o mouse */
+html{scrollbar-width:thin;scrollbar-color:transparent transparent}
+html:hover{scrollbar-color:var(--line) transparent}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:transparent;border-radius:99px}
+html:hover::-webkit-scrollbar-thumb{background:var(--line)}
+::-webkit-scrollbar-thumb:hover{background:var(--acc)}
+::-webkit-scrollbar-corner{background:transparent}
+@media (hover:none){::-webkit-scrollbar{width:0;height:0}html{scrollbar-width:none}}
 </style>
 </head>
 <body>
