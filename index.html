@@ -197,6 +197,12 @@ html:hover::-webkit-scrollbar-thumb{background:var(--line)}
 ::-webkit-scrollbar-thumb:hover{background:var(--acc)}
 ::-webkit-scrollbar-corner{background:transparent}
 @media (hover:none){::-webkit-scrollbar{width:0;height:0}html{scrollbar-width:none}}
+
+/* rolagem interna sem scrollbar visível (inclusive Safari iOS) */
+html,body{height:100%}
+body{overflow:hidden}
+body>.w{height:100dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:contain}
+body>.w::-webkit-scrollbar{display:none;width:0;height:0}
 </style>
 </head>
 <body>
@@ -505,7 +511,7 @@ app.hidden=s;sob.hidden=!s;
 if(!s&&!primeira) app.classList.add("rev");
 b.textContent=s?"← Voltar":"Sobre";b.setAttribute("aria-expanded",s?"true":"false");
 document.title=s?"Sobre | Registro de Ponto":"Registro de Ponto";
-if(!primeira){try{window.scrollTo({top:0,behavior:"smooth"});}catch(e){window.scrollTo(0,0);}}
+if(!primeira){var sc=document.querySelector("body>.w");try{(sc||window).scrollTo({top:0,behavior:"smooth"});}catch(e){if(sc)sc.scrollTop=0;}}
 primeira=false;
 }
 function atual(){return location.hash==="#sobre";}
