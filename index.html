@@ -132,6 +132,60 @@ input{min-width:0;max-width:100%}
 .sk-btn{height:52px;border-radius:14px;margin-top:12px}
 .sk-c{height:84px;border-radius:16px}
 .sk-big{height:104px;border-radius:16px;margin:10px 0}
+
+/* responsivo: celular vertical/horizontal e PC */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-height:100dvh}
+.w{padding-left:max(clamp(12px,4vw,24px),env(safe-area-inset-left,0px));padding-right:max(clamp(12px,4vw,24px),env(safe-area-inset-right,0px));padding-bottom:max(16px,env(safe-area-inset-bottom,0px))}
+img,svg{max-width:100%}
+@media (max-width:420px){
+ .hd{gap:9px}.logo{width:42px;height:42px}
+ .box,.c{padding:12px;border-radius:14px}
+ input{min-height:44px;font-size:16px;padding:7px 9px}
+ button{min-height:50px}
+}
+@media (max-width:340px){
+ .g{grid-template-columns:1fr}
+ .hd h1{font-size:19px}
+}
+@media (orientation:landscape) and (max-height:500px){
+ .w{max-width:860px;padding-top:10px}
+ .hd{margin:0 0 2px}.logo{width:38px;height:38px}h1{font-size:20px}
+ .sub{margin-bottom:8px}
+ .box{padding:12px;margin-bottom:10px}
+ input{min-height:42px}
+ button{min-height:46px;margin-top:10px}
+ .c{padding:11px}.c b{font-size:24px}.big b{font-size:32px}
+ .note{margin-top:10px}
+ #vApp{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;align-items:start}
+ #vApp .sub{grid-column:1/-1}
+ #vApp .box{grid-column:1}
+ #vApp #msg{grid-column:1}
+ #vApp #out{grid-column:2;grid-row:2/span 2}
+ #vApp .note{grid-column:1/-1}
+}
+@media (min-width:700px){
+ .w{max-width:640px;padding-top:28px}
+ .box,.c{padding:18px}
+ input{min-height:48px}
+}
+@media (min-width:1024px){
+ .w{max-width:980px;padding-top:40px}
+ .hd{margin-bottom:10px}.logo{width:56px;height:56px}h1{font-size:30px}
+ .sub{font-size:15px;margin-bottom:18px}
+ #vApp{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:20px;align-items:start}
+ #vApp .sub{grid-column:1/-1}
+ #vApp .box{grid-column:1;padding:20px}
+ #vApp #msg{grid-column:1}
+ #vApp #out{grid-column:2;grid-row:2/span 2}
+ #vApp .note{grid-column:1/-1}
+ .c{padding:18px}.c b{font-size:30px}.big b{font-size:44px}
+ button{min-height:54px}
+ button:hover{filter:brightness(1.06)}
+ .c:hover{transform:translateY(-1px)}
+ #vSobre .sb{max-width:760px;margin:0 auto}
+}
+@media (min-width:1600px){.w{max-width:1080px}}
 </style>
 </head>
 <body>
